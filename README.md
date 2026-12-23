@@ -1,10 +1,68 @@
 # aiNews
 
-새 AI 모델이 나올 때마다 **"그래서 어떻게 쓰면 되나"**를 정리하는 노트.
+편하게 말하면 **지금 쓰는 AI 모델에 맞는 요청문으로 통역**해 주는 Claude Code 플러그인. 통역 규칙은 새 모델이 나올 때마다 공식 문서를 읽고 정리한 모델별 노트에서 나온다.
 
-가격은 100만 토큰당 USD(입력 / 출력), 표준 요금 기준. 마지막 확인: **2026-12-23**
+## 왜 만들었나
+
+- **모델마다 잘 듣는 말이 다르다.** 새 버전이 나오면 권장 effort와 효과적인 문구가 바뀌고, 예전 요령이 역효과를 내기도 한다.
+- **매번 공식 문서를 찾아 읽기 어렵다.** 그래서 "무엇을 언제 어떻게 쓸지"만 노트로 정리한다.
+- **알아도 매번 적용하기는 번거롭다.** 그래서 통역 스킬이 노트를 대신 적용하고, 다음에 더 잘 말하는 법도 알려준다.
+
+## 사용법
+
+설치한 뒤에는 평소처럼 말하면 된다. 어느 프로젝트에서든 동작한다.
+
+1. 작업을 요청한다: "장바구니 합계가 가끔 이상해 고쳐줘"
+2. 통역한 요청문이 나온다. 대신 채운 조건과 다음에 더 잘 말하는 법도 함께 보여준다.
+3. "응"이라고 하면 작업을 시작한다. 고칠 점을 말하면 요청문을 다시 보여준다.
+
+| 하고 싶은 것 | 말하는 법 |
+|---|---|
+| 통역 없이 바로 시작 | 요청에 "바로 해"를 붙인다 |
+| 이 대화에서 끄기 / 켜기 | "통역 꺼" / "통역 켜" |
+| 다른 AI에 붙여 넣을 요청문 받기 | "이거 코덱스용으로 통역해줘" |
+| 완전히 끄기 | 터미널에서 `claude plugin disable ainews@ainews` |
+
+질문, 대화, 한 단계로 끝나는 간단한 요청은 통역하지 않는다.
+
+## 설치
+
+Claude Code와 Node.js가 필요하다. 비공개 레포라서 이 레포를 읽을 수 있는 GitHub 계정으로 로그인되어 있어야 한다.
+
+```bash
+claude plugin marketplace add beomseodev/aiNews
+claude plugin install ainews@ainews
+```
+
+그다음 Claude Code에서 `/plugin` → Marketplaces → ainews로 들어가 자동 업데이트를 켜고, Claude Code를 새로 켠다.
+
+## 업데이트
+
+| 단계 | 누가 |
+|---|---|
+| 새 모델을 찾아 공식 문서를 읽고 노트를 PR로 올린다 | Claude. 매일 오전 9시(한국 시각) 예약 작업으로 할 예정이며, **아직 예약하지 않았다** |
+| PR 내용을 확인하고 병합한다 | 사람 |
+| 병합된 노트를 PC로 받는다 | 자동 업데이트. 다음에 Claude Code를 켤 때 적용된다 |
+
+- **기다리지 않고 노트 추가하기:** 이 폴더에서 Claude Code를 열고 "GPT-7 나왔대. 정리해줘."라고 말한다.
+- **기다리지 않고 받기:** `claude plugin marketplace update ainews` 다음에 `claude plugin update ainews@ainews`를 실행한다.
+
+## 지원 범위
+
+| AI | 지원 |
+|---|---|
+| Claude Code에서 Opus 5.6, Sonnet 5.6, Fable 5.2, Haiku 5.5 | 전용 규칙으로 통역하고 승인하면 실행한다 |
+| Claude Code에서 그 밖의 모델 | 공통 원칙으로 통역하고 승인하면 실행한다 |
+| GPT-6.3 Astra, Gemini Helium | 전용 노트로 복사할 요청문만 만든다. 직접 실행하지 않는다 |
+
+- Codex나 Gemini 앱 안에서는 동작하지 않는다.
+- `claude -p` 같은 비대화형 실행에서는 승인할 사람이 없어 꺼진다.
+- 세션마다 안내문 약 6,000자를 넣으므로 그만큼 토큰을 더 쓴다.
+- 통역한 요청이 원래 요청보다 결과가 좋은지는 아직 비교하지 않았다.
 
 ## 지금 뭘 쓰면 되나
+
+가격은 100만 토큰당 USD(입력 / 출력), 표준 요금 기준. 마지막 확인: **2026-12-23**
 
 | 상황 | Claude | OpenAI | Gemini |
 |---|---|---|---|
@@ -34,27 +92,9 @@
 | 2026-11-09 | [Claude Fable 5.2](models/2026-11-09-claude-fable-5.2.md) | 몇 시간씩 걸리는 가장 어려운 작업용. Opus로 부족할 때만 쓴다 |
 | 2026-10-07 | [Claude Haiku 5.5](models/2026-10-07-claude-haiku-5.5.md) | 단순하고 양이 많은 작업용. 코드를 맡기면 확인 방법을 적는다 |
 
-## 통역 스킬
+## 폴더 구조
 
-평소처럼 말하면 Claude Code가 현재 모델의 노트에 맞춰 요청문을 다듬어 보여주고, 승인하면 작업을 시작한다. 질문이나 간단한 요청에는 끼어들지 않는다.
-
-```bash
-claude plugin marketplace add beomseodev/aiNews
-claude plugin install ainews@ainews
-```
-
-- GitHub의 `main`을 읽는다. 자동 업데이트를 켜 두면(`/plugin` → Marketplaces → ainews) PR을 병합한 뒤 자동으로 받아 오고, 다음에 Claude Code를 켤 때 적용된다.
-- 바로 받기: `claude plugin marketplace update ainews` 후 `claude plugin update ainews@ainews`
-- 이번만 건너뛰기: 요청에 "바로 해"를 붙인다. 이 대화에서 끄기: "통역 꺼".
-- 완전히 끄기: `claude plugin disable ainews@ainews`
-- 다른 AI용: "이거 코덱스용으로 통역해줘"라고 하면 복사할 요청문만 준다.
-
-규칙은 [SKILL.md](skills/tongyeok/SKILL.md)에 있다.
-
-## 새 모델 추가하기
-
-이 폴더에서 Claude Code를 열고 이렇게 말한다.
-
-> GPT-7 나왔대. 정리해줘.
-
-작성 규칙과 양식은 [CLAUDE.md](CLAUDE.md)에 있다.
+- `models/`: 모델별 노트. 통역 규칙의 원본이다
+- `skills/tongyeok/SKILL.md`: 언제, 어떻게 통역할지 정한 규칙
+- `hooks/`: 세션 시작과 모델 전환 때 노트를 넣어 주는 스크립트. 고친 뒤 `node hooks/tongyeok.mjs --check`로 점검한다
+- `CLAUDE.md`: 노트 작성 규칙과 매일 확인 절차
