@@ -25,6 +25,18 @@ Claude Code:
 - 낮은 단계에서는 자기 결과를 덜 검증한다. 테스트 실행을 프롬프트에 명시한다.
 - `max`는 토큰을 훨씬 많이 쓰고도 결과가 나아지지 않을 수 있으니 다른 단계를 먼저 시험한다.
 
+## 작업별 프롬프트
+
+"(공식)"이 없는 문구와 effort 배정은 내 판단이다.
+
+| 작업 | effort | 요청에 넣을 것 |
+|---|---|---|
+| 원인을 아는 버그 수정 | `medium` | 고칠 위치와 기대 동작. "요청을 완전히 해결하는 가장 작은 변경만 해." (공식. 코딩에서는 효과가 덜하다) |
+| 기능 구현 | `medium` | 범위와 완료 조건. "불분명하면 가장 합리적인 쪽으로 정하고 무엇을 골랐는지 알려줘." (공식) |
+| 세워 둔 계획의 실행 | `medium` | 계획 파일 위치. "계획에 없는 변경은 하지 말고 제안만 해." |
+| 웹 조사 | `medium`, 답을 찾기 어려우면 올린다(공식) | "질문마다 좋은 출처가 하나씩 있으면 답을 써." (공식) |
+| 작은 수정 | `low` | "수정한 뒤 테스트를 돌려 결과를 보여줘." 낮은 단계는 자기 결과를 덜 확인한다(공식) |
+
 ## 프롬프트 요령
 
 현상이 보일 때만 추가한다. 영어 공식 문구를 우리말로 줄인 것이다.
@@ -47,5 +59,5 @@ Claude Code:
 ## 출처
 
 - [What's new in Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6)
-- [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6) (Claude Code 내장 `claude-api` 스킬의 요약본으로 확인)
+- [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6)
 - [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
