@@ -32,9 +32,21 @@ Claude Code:
 
 한 번만 깊게 생각하게 하려면 프롬프트에 `ultrathink`를 넣는다.
 
+## 작업별 프롬프트
+
+"(공식)"이 없는 문구와 effort 배정은 내 판단이다.
+
+| 작업 | effort | 요청에 넣을 것 |
+|---|---|---|
+| 버그 수정 | `high` | 증상과 재현 방법. "먼저 재현하고 원인을 찾은 뒤 고쳐. 같은 원인이 있는 다른 곳도 확인하고 테스트 결과를 보여줘." |
+| 기능 구현 | `medium` | 완료 조건과 재사용할 코드. "시작 전에 계획을 한두 문장으로 말해줘." (공식) |
+| 설계 | `high` | 규모와 제약. "추천안 하나와 이유, 포기한 점을 알려줘. 코드는 아직 쓰지 마." |
+| 문서·웹 조사 | `medium` | 답을 원하는 질문. "좁은 검색어로 필요한 부분만 읽고, 못 찾았을 때만 넓혀." (공식) |
+| 웹페이지·그림·3D | `medium` | 용도와 분위기. "시각적으로 더 보기 좋게 만들어줘." (공식. 출력 토큰이 15~40% 늘고 오래 걸린다) |
+
 ## 프롬프트 요령
 
-Opus 5.5에서 잘 되던 프롬프트는 그대로 쓰고, 아래 현상이 보일 때만 한 줄을 추가한다. 영어 공식 문구를 우리말로 줄인 것이다.
+Opus 5.5에서 잘 되던 프롬프트는 그대로 쓰고, 아래 현상이 보일 때만 한 줄을 추가한다. 공식 가이드는 API로 만든 앱을 위한 것이라, Claude Code에 기본으로 넣어 둘 필요는 없다고 밝힌다. 영어 공식 문구를 우리말로 줄인 것이다.
 
 | 현상 | 추가할 문구 |
 |---|---|
@@ -61,6 +73,6 @@ Opus 5.5에서 잘 되던 프롬프트는 그대로 쓰고, 아래 현상이 보
 ## 출처
 
 - [What's new in Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)
-- [Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) (Claude Code 내장 `claude-api` 스킬의 요약본으로 확인)
+- [Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)
 - [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
 - [Claude Code 모델 설정](https://code.claude.com/docs/en/model-config), [Fast mode](https://code.claude.com/docs/en/fast-mode)

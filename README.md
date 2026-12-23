@@ -32,6 +32,22 @@
 | 2026-12-18 | [Gemini Helium](models/2026-12-18-gemini-helium.md) | 싸고 빠른 범용. 영상·PDF를 다룰 때 유용하다 |
 | 2026-12-11 | [GPT-6.3 Astra](models/2026-12-11-gpt-6.3-astra.md) | Codex에서 가장 어려운 작업용. 낮은 effort부터 시작한다 |
 
+## 통역 스킬
+
+평소처럼 말하면 Claude Code가 현재 모델의 노트에 맞춰 요청문을 다듬어 보여주고, 승인하면 작업을 시작한다. 질문이나 간단한 요청에는 끼어들지 않는다.
+
+```bash
+claude plugin marketplace add C:/dev/aiNews
+claude plugin install ainews@ainews
+```
+
+- 이 폴더를 그대로 읽으므로 노트를 고치거나 `git pull`하면 다음 세션부터 반영된다.
+- 이번만 건너뛰기: 요청에 "바로 해"를 붙인다. 이 대화에서 끄기: "통역 꺼".
+- 완전히 끄기: `claude plugin disable ainews@ainews`
+- 다른 AI용: "이거 코덱스용으로 통역해줘"라고 하면 복사할 요청문만 준다.
+
+규칙은 [SKILL.md](skills/tongyeok/SKILL.md)에 있다.
+
 ## 새 모델 추가하기
 
 이 폴더에서 Claude Code를 열고 이렇게 말한다.

@@ -1,0 +1,12 @@
+{
+  "name": "ainews",
+  "description": "새 AI 모델 사용법 노트와 통역 스킬",
+  "owner": { "name": "beomseodev" },
+  "plugins": [
+    {
+      "name": "ainews",
+      "description": "작업 요청을 현재 모델에 맞는 요청문으로 통역해 보여주고, 승인하면 시작한다.",
+      "source": "./"
+    }
+  ]
+}
